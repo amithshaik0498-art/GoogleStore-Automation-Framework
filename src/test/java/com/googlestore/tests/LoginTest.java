@@ -39,4 +39,19 @@ public class LoginTest extends BaseTest {
 
         Assert.assertEquals(actualError, expectedError, "The error message text is incorrect!");
     }
+
+    @Test
+    public void verifyProductClick() {
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLogin();
+
+        // HANDOVER: Now use the InventoryPage
+        InventoryPage inventoryPage = new InventoryPage(driver);
+        inventoryPage.clickBackpack();
+
+        // Validation: Check if the product details page opened
+        Assert.assertTrue(driver.getCurrentUrl().contains("inventory-item.html"), "Product page did not open!");
+    }
 }
