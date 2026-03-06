@@ -4,8 +4,12 @@ import com.googlestore.base.BaseTest;
 import com.googlestore.pages.InventoryPage;
 import com.googlestore.pages.LoginPage;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.Duration;
 
 public class LoginTest extends BaseTest {
 
@@ -48,11 +52,15 @@ public class LoginTest extends BaseTest {
         loginPage.enterPassword("secret_sauce");
         loginPage.clickLogin();
 
-        // HANDOVER: Now use the InventoryPage
         InventoryPage inventoryPage = new InventoryPage(driver);
         inventoryPage.clickBackpack();
 
-        // Validation: Check if the product details page opened
+        // EXPERT FIX: Wait for the URL to contain the product path
+        // This gives the browser time to finish the transition
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.urlContains("inventory-item.html"));
+
+        // Validation
         Assert.assertTrue(driver.getCurrentUrl().contains("inventory-item.html"), "Product page did not open!");
     }
 }
