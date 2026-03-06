@@ -1,6 +1,7 @@
 package com.googlestore.tests;
 
 import com.googlestore.base.BaseTest;
+import com.googlestore.pages.InventoryPage;
 import com.googlestore.pages.LoginPage;
 import org.openqa.selenium.By;
 import org.testng.Assert;
