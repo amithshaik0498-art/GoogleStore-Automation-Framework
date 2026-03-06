@@ -3,7 +3,7 @@ package com.googlestore.tests;
 import com.googlestore.base.BaseTest;
 import com.googlestore.pages.InventoryPage;
 import com.googlestore.pages.LoginPage;
-import org.openqa.selenium.By;
+//import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
